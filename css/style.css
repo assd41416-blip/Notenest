@@ -1,0 +1,196 @@
+/*
+  Purpose: Core styling for NoteNest pages.
+  Provides a professional dark theme, subtle motion, and responsive visual polish.
+*/
+
+:root {
+  --nn-bg: #0b1020;
+  --nn-bg-accent: #111933;
+  --nn-surface: #141c34;
+  --nn-surface-2: #1a2444;
+  --nn-text: #e6ecff;
+  --nn-muted: #9aa9d4;
+  --nn-primary: #7c8cff;
+  --nn-primary-2: #5eead4;
+  --nn-border: #2a3868;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 0%, #1b2550 0%, transparent 35%),
+    radial-gradient(circle at 85% 5%, #1d2c63 0%, transparent 40%),
+    linear-gradient(160deg, var(--nn-bg), #090d1c 65%);
+  color: var(--nn-text);
+  min-height: 100vh;
+}
+
+header {
+  backdrop-filter: blur(8px);
+}
+
+.navbar {
+  background: rgba(11, 16, 32, 0.7);
+  border: 1px solid rgba(124, 140, 255, 0.15);
+  border-radius: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.logo {
+  color: var(--nn-text);
+  letter-spacing: 0.5px;
+}
+
+.logo:hover,
+.logo:focus,
+.nav-link:hover,
+.nav-link:focus,
+.nav-link.active {
+  color: var(--nn-primary) !important;
+}
+
+.nav-link {
+  color: #ccd7ff;
+  transition: color 0.25s ease;
+}
+
+.hero-title {
+  background: linear-gradient(95deg, #eef2ff, #c7d2fe 55%, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: var(--nn-muted);
+  max-width: 680px;
+}
+
+.search-wrap {
+  max-width: 540px;
+}
+
+.search-wrap .form-control {
+  background: rgba(20, 28, 52, 0.85);
+  border-color: var(--nn-border);
+  color: var(--nn-text);
+}
+
+.search-wrap .form-control::placeholder {
+  color: #8090be;
+}
+
+.search-wrap .form-control:focus {
+  border-color: var(--nn-primary);
+  box-shadow: 0 0 0 0.2rem rgba(124, 140, 255, 0.25);
+  background: rgba(20, 28, 52, 0.95);
+  color: var(--nn-text);
+}
+
+.note-card {
+  background: linear-gradient(165deg, rgba(26, 36, 68, 0.92), rgba(16, 23, 45, 0.96));
+  border: 1px solid var(--nn-border);
+  border-radius: 1rem;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  animation: card-enter 0.45s ease both;
+}
+
+.note-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(124, 140, 255, 0.1), transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.6s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 2rem rgba(4, 8, 20, 0.45);
+  border-color: #5165ac;
+}
+
+.note-card:hover::before {
+  transform: translateX(110%);
+}
+
+.note-card .card-title {
+  margin-bottom: 0.5rem;
+  color: #f5f7ff;
+}
+
+.note-card .card-text {
+  color: var(--nn-muted);
+}
+
+.note-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.about-section,
+.note-detail {
+  background: linear-gradient(155deg, rgba(26, 36, 68, 0.88), rgba(16, 23, 45, 0.92));
+  border: 1px solid var(--nn-border);
+  color: #dce5ff;
+}
+
+.note-detail {
+  border-radius: 1rem;
+}
+
+.note-content {
+  color: #d5ddf7;
+  white-space: pre-wrap;
+}
+
+.attachment {
+  border-top: 1px solid var(--nn-border);
+  padding-top: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--nn-primary), #6ee7f9);
+  border: none;
+  color: #081025;
+  font-weight: 600;
+}
+
+.btn-outline-secondary {
+  color: #cdd8ff;
+  border-color: #5d6e9f;
+}
+
+.btn-outline-secondary:hover {
+  background: #23325e;
+  border-color: #8498d1;
+}
+
+.alert-warning {
+  background: rgba(255, 193, 7, 0.15);
+  border-color: rgba(255, 193, 7, 0.35);
+  color: #ffe7a0;
+}
+
+@keyframes card-enter {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .display-6 {
+    font-size: 1.8rem;
+  }
+}
