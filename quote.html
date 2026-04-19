@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote | Daves Removals & Sons</title>
+  <meta name="description" content="Request a detailed removals quote from Daves Removals & Sons." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header sticky"><div class="container nav-wrap"><a class="logo" href="index.html">Daves Removals & Sons</a><nav><a href="about.html">About</a><a href="services.html">Services</a><a href="testimonials.html">Reviews</a><a href="contact.html">Contact</a><a href="quote.html" class="btn btn-primary">Get a Quote</a></nav><a class="phone-chip" href="tel:+610412345678">Call Now: 0412 345 678</a></div></header>
+  <main class="container section">
+    <h1>Request a Moving Quote</h1>
+    <form class="form-grid" action="#" method="post">
+      <label>Name<input type="text" name="name" required /></label>
+      <label>Phone<input type="tel" name="phone" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Pickup Address<input type="text" name="pickup" required /></label>
+      <label>Drop-off Address<input type="text" name="dropoff" required /></label>
+      <label>Move Date<input type="date" name="date" required /></label>
+      <label class="full">Item Details<textarea name="items" rows="4" required></textarea></label>
+      <label class="full">Additional Services Required
+        <select name="extras" multiple>
+          <option>Packing</option>
+          <option>Unpacking</option>
+          <option>Storage</option>
+          <option>Furniture Assembly</option>
+          <option>Fragile Item Handling</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">Submit Quote Request</button>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="container"><p>© Daves Removals & Sons</p></div></footer>
+</body>
+</html>
